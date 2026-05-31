@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Web App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">To-Do App</h1>
+            </div>
+
+            <nav class="sidebar-navigation">
+                <ul class="nav-link-list">
+                    <li class="nav-link-item">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-chart-line nav-link-icon"></i>
+                            <span class="nav-link-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-link-item">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-list-check nav-link-icon"></i>
+                            <span class="nav-link-text">Tasks</span>
+                        </a>
+                    </li>
+                    <li class="nav-link-item">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-calendar-week nav-link-icon"></i>
+                            <span class="nav-link-text">Weekly Report</span>
+                        </a>
+                    </li>
+                    <li class="nav-link-item">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-gear nav-link-icon"></i>
+                            <span class="nav-link-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="task-input-section">
+                <div class="section-header">
+                    <h2 class="section-title">Add New Task</h2>
+                </div>
+
+                <form class="task-form">
+                    <div class="form-group">
+                        <label for="task-name" class="form-label">Task Name</label>
+                        <input type="text" id="task-name" class="task-name-input" placeholder="Enter a task">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-date" class="form-label">Due Date</label>
+                        <input type="date" id="task-date" class="task-date-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority" class="form-label">Priority</label>
+                        <select id="task-priority" class="task-priority-select">
+                            <option value="">Select priority</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="add-task-button">
+                        <i class="fa-solid fa-plus button-icon"></i>
+                        <span class="button-text">Add Task</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <div class="section-header">
+                    <h2 class="section-title">Task List</h2>
+                </div>
+
+                <ul class="task-list">
+                    <li class="task-list-item">
+                        <div class="task-details">
+                            <span class="task-title">Sample task</span>
+                            <span class="task-meta">Due today</span>
+                        </div>
+                        <div class="task-actions">
+                            <button type="button" class="complete-task-button" aria-label="Mark task as complete">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                            <button type="button" class="delete-task-button" aria-label="Delete task">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="weekly-stats-section">
+                <div class="section-header">
+                    <h2 class="section-title">Weekly Stats</h2>
+                </div>
+
+                <div class="weekly-stats-summary">
+                    <div class="stats-card">
+                        <h3 class="stats-title">Completed</h3>
+                        <p class="stats-number">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3 class="stats-title">Pending</h3>
+                        <p class="stats-number">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3 class="stats-title">Overdue</h3>
+                        <p class="stats-number">0</p>
+                    </div>
+                </div>
+
+                <div class="weekly-chart-container">
+                    <canvas id="weeklyStatsChart" class="weekly-stats-chart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
